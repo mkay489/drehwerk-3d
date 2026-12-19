@@ -18,7 +18,7 @@ export default function SiteFooter() {
             Code auf GitHub ansehen
             <span className="sr-only"> (öffnet in einem neuen Tab)</span>
           </a>
-          <a className="btn btn--outline" href={SITE.issues} target="_blank" rel="noreferrer">
+          <a className="btn btn--ghost-light" href={SITE.issues} target="_blank" rel="noreferrer">
             Issue öffnen
             <span className="sr-only"> (öffnet in einem neuen Tab)</span>
           </a>
