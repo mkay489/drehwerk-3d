@@ -39,7 +39,8 @@ Voraussetzungen: Node.js 20.9 oder neuer (entwickelt mit Node 24) und ein Browse
 ### Aufbau
 
 ```text
-app/                 layout.tsx, page.tsx, globals.css, icon.svg
+app/                 layout.tsx, page.tsx, icon.svg
+app/styles/          CSS-Module: base, header-hero, idea-ride, reaction-carousel, making, interaction, contact-responsive, motion
 components/          Abschnitte (Hero, Idea, ScrollRide, ReactionLab, ModelCarousel, MakingOf, InteractionLab, SiteFooter, SiteHeader)
 components/three/    Canvas-Szenen und prozedurale Modelle
 lib/                 Texte, Hooks, Drag-Zustand, Feder-Parameter
