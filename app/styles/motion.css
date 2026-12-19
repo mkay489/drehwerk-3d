@@ -1,0 +1,92 @@
+/* --------------------------------------------------------------------------
+   Reduzierte Bewegung: weniger Bewegung, gleiche Klarheit
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .band__track {
+    width: 100%;
+    animation: none;
+  }
+
+  .band__group {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 22px;
+    padding: 0 var(--gutter);
+  }
+
+  .band__group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .sceneLoading__dot {
+    animation: none;
+  }
+
+  .btn:active,
+  .controlBtn:active,
+  .menuToggle:active,
+  .segmented button:active,
+  .modelTab:active,
+  .springToggle:active,
+  .textBtn:active,
+  .hoverCard:active {
+    transform: none;
+  }
+
+  .mobileMenu {
+    transform: none;
+    transition:
+      opacity 160ms ease,
+      visibility 0s linear 160ms;
+  }
+
+  .mobileMenu.is-open {
+    transform: none;
+    transition:
+      opacity 160ms ease,
+      visibility 0s;
+  }
+
+  .dragHint {
+    transition: opacity 160ms ease;
+  }
+
+  .dragHint.is-hidden {
+    transform: translateX(-50%);
+  }
+
+  .ride__stage {
+    transform: none;
+    transition: opacity 160ms ease;
+  }
+
+  .modelInfo {
+    transform: none;
+    transition: opacity 160ms ease;
+  }
+
+  .ideaItem__cta svg,
+  .menuToggle__icon i {
+    transition: none;
+  }
+
+  .hoverCard:hover,
+  .hoverCard:focus-visible {
+    transform: none;
+  }
+
+  .hoverCard:hover .hoverCard__icon,
+  .hoverCard:focus-visible .hoverCard__icon {
+    transform: none;
+  }
+
+  .reaction__stage {
+    cursor: default;
+  }
+}
