@@ -1,0 +1,367 @@
+/* --------------------------------------------------------------------------
+   4. Reaktionslabor
+   -------------------------------------------------------------------------- */
+
+.reaction {
+  position: relative;
+  overflow: clip;
+  padding: clamp(80px, 9.5vw, 140px) 0;
+  background: var(--sun);
+  --focus: var(--ink);
+}
+
+.reaction::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(17, 21, 28, 0.16) 1.2px, transparent 1.3px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 72%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 72%);
+  pointer-events: none;
+}
+
+.reaction__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  grid-template-areas:
+    "copy stage"
+    "extra stage";
+  column-gap: clamp(24px, 4.4vw, 68px);
+  align-items: center;
+  align-content: center;
+}
+
+.reaction__copy {
+  grid-area: copy;
+  align-self: end;
+}
+
+.reaction__extra {
+  grid-area: extra;
+  align-self: start;
+}
+
+.reaction h2 {
+  margin-bottom: clamp(20px, 2.4vw, 28px);
+  font-size: clamp(2.5rem, 5.8vw, 5.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+
+.reaction h2 span {
+  display: block;
+  color: #1a32c7;
+}
+
+.reaction__lead {
+  max-width: 48ch;
+  font-size: clamp(1.03rem, 1.25vw, 1.16rem);
+  font-weight: 500;
+  line-height: 1.6;
+  color: #2a2e36;
+}
+
+.reaction__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(24px, 2.8vw, 32px);
+}
+
+.segmented {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: rgba(255, 253, 247, 0.5);
+}
+
+.segmented button {
+  min-height: 44px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 170ms ease,
+    color 170ms ease;
+}
+
+.segmented button:active {
+  transform: scale(0.96);
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.reaction__readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #2b2d33;
+}
+
+.reaction__readout span + span::before {
+  content: "/";
+  margin-right: 10px;
+  color: rgba(17, 21, 28, 0.45);
+}
+
+.reaction__tips {
+  display: grid;
+  gap: 8px;
+  max-width: 46ch;
+  margin: 22px 0 0;
+  padding: 18px 0 0;
+  border-top: 1.5px solid rgba(17, 21, 28, 0.28);
+  list-style: none;
+}
+
+.reaction__tips li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.93rem;
+  line-height: 1.45;
+  color: #33363d;
+}
+
+.reaction__tips li::before {
+  content: "";
+  position: absolute;
+  top: 0.48em;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--ink);
+  transform: rotate(45deg);
+}
+
+.reaction__stage {
+  position: relative;
+  grid-area: stage;
+  align-self: center;
+  height: clamp(390px, 42vw, 580px);
+  border: 1.5px solid var(--ink);
+  border-radius: clamp(26px, 3vw, 38px);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 46%, #fff5bd 0%, #ffe06a 38%, #ffd447 62%, #ffc430 100%);
+  box-shadow: 0 26px 50px -34px rgba(78, 52, 0, 0.5);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.reaction__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  z-index: 3;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+/* --------------------------------------------------------------------------
+   5. Modell-Karussell
+   -------------------------------------------------------------------------- */
+
+.carousel {
+  position: relative;
+  overflow: clip;
+  padding: clamp(80px, 9.5vw, 140px) 0;
+  background: var(--blue);
+  color: #fff;
+  --focus: var(--sun);
+}
+
+.carousel__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  grid-template-areas:
+    "intro stage"
+    "details stage";
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(24px, 4vw, 64px);
+  row-gap: clamp(22px, 3vw, 38px);
+  align-items: start;
+}
+
+.carousel__intro {
+  grid-area: intro;
+}
+
+.carousel h2 {
+  margin-bottom: clamp(18px, 2vw, 24px);
+  font-size: clamp(2.7rem, 5.6vw, 5.4rem);
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+}
+
+.carousel h2 span {
+  display: block;
+  color: var(--sun);
+}
+
+.carousel__lead {
+  max-width: 44ch;
+  font-size: clamp(1.02rem, 1.25vw, 1.15rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.carousel__stage {
+  position: relative;
+  grid-area: stage;
+  align-self: stretch;
+  min-height: clamp(480px, 42vw, 640px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: clamp(24px, 3vw, 38px);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 60%, #7391ff 0%, #4668ff 34%, #2a4bf5 64%, #1c38df 100%);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline-offset: 4px;
+  box-shadow: 0 34px 60px -40px rgba(4, 10, 50, 0.8);
+}
+
+.carousel__stage.is-dragging {
+  cursor: grabbing;
+}
+
+.carousel__details {
+  grid-area: details;
+  align-self: end;
+}
+
+.carousel__info {
+  position: relative;
+  min-height: 190px;
+}
+
+.modelInfo {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 200ms ease,
+    transform 240ms var(--ease-out);
+}
+
+.modelInfo.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+.modelInfo__tag {
+  margin-bottom: 10px;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #ffe27a;
+}
+
+.modelInfo h3 {
+  margin-bottom: 10px;
+  font-size: clamp(1.9rem, 2.6vw, 2.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.modelInfo p:last-child {
+  max-width: 42ch;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.carousel__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.modelTab {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.34);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 170ms ease,
+    color 170ms ease,
+    border-color 170ms ease;
+}
+
+.modelTab:active {
+  transform: scale(0.96);
+}
+
+.modelTab[aria-pressed="true"] {
+  background: #fff;
+  border-color: #fff;
+  color: #1730c9;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .modelTab:not([aria-pressed="true"]):hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+.carousel__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 420px;
+  margin-top: 20px;
+}
+
+.carousel__count {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #fff;
+  white-space: nowrap;
+}
