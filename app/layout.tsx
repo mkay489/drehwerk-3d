@@ -1,7 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/manrope";
-import "./globals.css";
+import "./styles/base.css";
+import "./styles/header-hero.css";
+import "./styles/idea-ride.css";
+import "./styles/reaction-carousel.css";
+import "./styles/making.css";
+import "./styles/interaction.css";
+import "./styles/contact-responsive.css";
+import "./styles/motion.css";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
